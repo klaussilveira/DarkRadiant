@@ -3,6 +3,7 @@
 #include "i18n.h"
 #include "texturelib.h"
 
+#include <wx/button.h>
 #include <wx/textctrl.h>
 
 namespace ui
@@ -18,6 +19,7 @@ MaterialChooser::MaterialChooser(wxWindow* parent, MaterialSelector::TextureFilt
     selector->signal_selectionChanged().connect(
         sigc::mem_fun(this, &MaterialChooser::shaderSelectionChanged)
     );
+    selector->signal_thumbnailActivated().connect([this]() { EndModal(wxID_OK); });
     SetSelector(selector);
 }
 
@@ -28,6 +30,8 @@ sigc::signal<void>& MaterialChooser::signal_shaderChanged()
 
 void MaterialChooser::shaderSelectionChanged()
 {
+    GetAffirmativeButton()->Enable(!GetSelectedDeclName().empty());
+
 	if (_targetEntry)
 	{
 		_targetEntry->SetValue(GetSelectedDeclName());

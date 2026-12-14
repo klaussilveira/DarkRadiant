@@ -245,7 +245,7 @@ void MaterialSelector::onThumbnailSelectionChanged()
 
 void MaterialSelector::onThumbnailItemActivated()
 {
-    onTreeViewItemActivated();
+    _thumbnailActivated.emit();
 }
 
 void MaterialSelector::Populate()
@@ -265,6 +265,12 @@ std::string MaterialSelector::GetSelectedDeclName() const
         return _thumbnailBrowser->getSelectedShader();
     }
     return DeclarationSelector::GetSelectedDeclName();
+}
+
+void MaterialSelector::SetSelectedDeclName(const std::string& declName)
+{
+    _thumbnailBrowser->setSelectedShader(declName);
+    DeclarationSelector::SetSelectedDeclName(declName);
 }
 
 MaterialPtr MaterialSelector::getSelectedShader()

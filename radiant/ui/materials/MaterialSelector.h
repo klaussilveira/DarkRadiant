@@ -46,6 +46,7 @@ private:
     bool _showingThumbnails;
 
     sigc::signal<void()> _selectionChanged;
+    sigc::signal<void()> _thumbnailActivated;
     sigc::connection _thumbnailSelectionConn;
     sigc::connection _thumbnailActivatedConn;
     sigc::connection _filterTextChangedConn;
@@ -62,9 +63,11 @@ public:
     // Get the selected Material
     MaterialPtr getSelectedShader();
     std::string GetSelectedDeclName() const override;
+    void SetSelectedDeclName(const std::string& declName) override;
 
     /// Signal emitted when the selection is changed by the user
     sigc::signal<void()> signal_selectionChanged() const { return _selectionChanged; }
+    sigc::signal<void()> signal_thumbnailActivated() const { return _thumbnailActivated; }
 
     void Populate() override;
 
