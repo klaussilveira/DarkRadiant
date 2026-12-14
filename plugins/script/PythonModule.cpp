@@ -14,12 +14,29 @@
 #include "os/file.h"
 #include "os/path.h"
 
+#if defined(POSIX)
+#include <dlfcn.h>
+#endif
+
 namespace script
 {
 
 namespace
 {
     constexpr const char* ModuleName = "darkradiant";
+
+#if defined(POSIX)
+    void exposePythonSymbols()
+    {
+        Dl_info info;
+
+        if (dladdr(reinterpret_cast<void*>(&Py_IsInitialized), &info) == 0 ||
+            dlopen(info.dli_fname, RTLD_NOW | RTLD_GLOBAL | RTLD_NOLOAD) == nullptr)
+        {
+            rWarning() << "Could not expose Python symbols, importing native Python modules may fail" << std::endl;
+        }
+    }
+#endif
 }
 
 PythonModule::PythonModule() :
@@ -49,6 +66,10 @@ PythonModule::~PythonModule()
 
 void PythonModule::initialise()
 {
+#if defined(POSIX)
+    exposePythonSymbols();
+#endif
+
     py::initialize_interpreter();
 
     try
