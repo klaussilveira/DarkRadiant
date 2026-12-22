@@ -814,8 +814,8 @@ TEST_F(TextureManipulationTest, FaceRotationPreservesTexelScale)
 
     auto texelScaleAfter = face.getTexelScale();
 
-    EXPECT_NEAR(texelScaleBefore.x(), texelScaleAfter.x(), 0.01) << "Texel scale X changed after rotation by 90 degrees";
-    EXPECT_NEAR(texelScaleBefore.y(), texelScaleAfter.y(), 0.01) << "Texel scale Y changed after rotation by 90 degrees";
+    EXPECT_NEAR(texelScaleBefore.x(), texelScaleAfter.y(), 0.01) << "Texel scale X should move to the other face axis after rotation by 90 degrees";
+    EXPECT_NEAR(texelScaleBefore.y(), texelScaleAfter.x(), 0.01) << "Texel scale Y should move to the other face axis after rotation by 90 degrees";
 }
 
 TEST_F(TextureManipulationTest, PatchRotationPreservesTexelScale)
@@ -972,6 +972,201 @@ TEST_F(TextureManipulationTest, RotateFuncStaticBrush90)
 
         ++old;
     }
+}
+
+namespace
+{
+
+struct TextureAxes
+{
+    Vector3 u;
+    Vector3 v;
+
+    double getAngle() const
+    {
+        return radians_to_degrees(acos(u.getNormalised().dot(v.getNormalised())));
+    }
+};
+
+inline TextureAxes getTextureAxesOnSurface(const IFace& face)
+{
+    const auto& winding = face.getWinding();
+
+    auto edge1 = winding[1].vertex - winding[0].vertex;
+    auto edge2 = winding[2].vertex - winding[0].vertex;
+    auto uv1 = winding[1].texcoord - winding[0].texcoord;
+    auto uv2 = winding[2].texcoord - winding[0].texcoord;
+    auto det = uv1.x() * uv2.y() - uv2.x() * uv1.y();
+
+    return
+    {
+        (edge1 * uv2.y() - edge2 * uv1.y()) * (1 / det),
+        (edge2 * uv1.x() - edge1 * uv2.x()) * (1 / det)
+    };
+}
+
+inline void expectTextureOnSurface(const IFace& face, double imageWidth, double imageHeight, const std::string& context)
+{
+    auto axes = getTextureAxesOnSurface(face);
+
+    EXPECT_NEAR(axes.getAngle(), 90, 0.01) << "Texture is skewed: " << context;
+    EXPECT_NEAR(axes.u.getLength(), imageWidth, 0.01) << "Image width on the surface is off: " << context;
+    EXPECT_NEAR(axes.v.getLength(), imageHeight, 0.01) << "Image height on the surface is off: " << context;
+}
+
+inline IFace& createScaledTestFace(double scaleX, double scaleY, double rotate)
+{
+    auto worldspawn = GlobalMapModule().findOrInsertWorldspawn();
+    auto brushNode = algorithm::createCuboidBrush(worldspawn, AABB({ 0, 0, 0 }, { 256, 256, 256 }), "textures/a_1024x512");
+    auto face = algorithm::findBrushFaceWithNormal(Node_getIBrush(brushNode), { 0, 0, 1 });
+
+    ShiftScaleRotation ssr;
+    ssr.scale[0] = scaleX;
+    ssr.scale[1] = scaleY;
+    ssr.rotate = rotate;
+    face->setShiftScaleRotation(ssr);
+
+    return *face;
+}
+
+inline void expectShiftScaleRotation(const IFace& face, double scaleX, double scaleY, double rotate)
+{
+    auto ssr = face.getShiftScaleRotation();
+
+    EXPECT_NEAR(ssr.scale[0], scaleX, 0.0001);
+    EXPECT_NEAR(ssr.scale[1], scaleY, 0.0001);
+    EXPECT_NEAR(ssr.rotate, rotate, 0.001);
+}
+
+inline void expectProjection(const IFace& face, double xx, double yx, double xy, double yy)
+{
+    auto matrix = face.getProjectionMatrix();
+
+    EXPECT_NEAR(matrix.xx(), xx, 1e-8);
+    EXPECT_NEAR(matrix.yx(), yx, 1e-8);
+    EXPECT_NEAR(matrix.xy(), xy, 1e-8);
+    EXPECT_NEAR(matrix.yy(), yy, 1e-8);
+}
+
+}
+
+TEST_F(TextureManipulationTest, RotateFaceWithUniformScale)
+{
+    auto& face = createScaledTestFace(0.5, 0.5, 0);
+
+    face.rotateTexdef(30);
+
+    EXPECT_TRUE(algorithm::faceHasVertex(&face, Vector3(256, 256, 256), Vector2(0.183013, 1.366025)));
+    EXPECT_TRUE(algorithm::faceHasVertex(&face, Vector3(-256, 256, 256), Vector2(0.683013, -0.366025)));
+    expectTextureOnSurface(face, 512, 256, "uniform scale");
+}
+
+TEST_F(TextureManipulationTest, RotateMirroredFaceWithUniformScale)
+{
+    auto& face = createScaledTestFace(0.5, -0.5, 0);
+
+    face.rotateTexdef(30);
+
+    EXPECT_TRUE(algorithm::faceHasVertex(&face, Vector3(256, 256, 256), Vector2(0.683013, -0.366025)));
+    EXPECT_TRUE(algorithm::faceHasVertex(&face, Vector3(-256, 256, 256), Vector2(0.183013, 1.366025)));
+    expectTextureOnSurface(face, 512, 256, "mirrored uniform scale");
+}
+
+TEST_F(TextureManipulationTest, ShiftScaleRotationWithUniformScale)
+{
+    auto& face = createScaledTestFace(0.5, 0.5, 30);
+
+    expectProjection(face, 0.00169145586, 0.0009765625, -0.001953125, 0.00338291173);
+    expectShiftScaleRotation(face, 0.5, 0.5, 30);
+
+    auto& flippedY = createScaledTestFace(0.5, -0.5, 30);
+
+    expectProjection(flippedY, 0.00169145586, -0.0009765625, -0.001953125, -0.00338291173);
+    expectShiftScaleRotation(flippedY, 0.5, -0.5, 30);
+
+    auto& flippedX = createScaledTestFace(-0.5, 0.5, 30);
+
+    expectProjection(flippedX, -0.00169145586, 0.0009765625, 0.001953125, 0.00338291173);
+    expectShiftScaleRotation(flippedX, 0.5, -0.5, -150);
+}
+
+// #6749: Rotating a texture with different horizontal and vertical scales skews it
+TEST_F(TextureManipulationTest, RotateFaceWithNonUniformScale)
+{
+    auto& face = createScaledTestFace(0.125, 0.5, 0);
+    expectTextureOnSurface(face, 128, 256, "before rotating");
+
+    for (int angle = 15; angle <= 360; angle += 15)
+    {
+        face.rotateTexdef(15);
+        expectTextureOnSurface(face, 128, 256, "rotated to " + std::to_string(angle));
+    }
+}
+
+TEST_F(TextureManipulationTest, RotateMirroredFaceWithNonUniformScale)
+{
+    auto& face = createScaledTestFace(0.125, -0.5, 0);
+
+    face.rotateTexdef(15);
+
+    expectTextureOnSurface(face, 128, 256, "mirrored");
+}
+
+TEST_F(TextureManipulationTest, AlternatingRotationAndScaleDoesNotSkewFace)
+{
+    auto& face = createScaledTestFace(0.125, 0.125, 0);
+
+    for (int i = 0; i < 5; ++i)
+    {
+        face.rotateTexdef(15);
+        face.scaleTexdef(2, 1);
+    }
+
+    expectTextureOnSurface(face, 4, 64, "after 5 rounds");
+}
+
+TEST_F(TextureManipulationTest, RotateFittedFace)
+{
+    auto& face = createScaledTestFace(0.125, 0.125, 0);
+
+    face.fitTexture(1, 1);
+    face.rotateTexdef(45);
+
+    expectTextureOnSurface(face, 512, 512, "fitted and rotated");
+}
+
+TEST_F(TextureManipulationTest, ShiftScaleRotationWithNonUniformScale)
+{
+    auto& face = createScaledTestFace(0.125, 0.5, 30);
+
+    expectTextureOnSurface(face, 128, 256, "rotation set by value");
+    expectShiftScaleRotation(face, 0.125, 0.5, 30);
+
+    auto& mirrored = createScaledTestFace(0.125, -0.5, 30);
+
+    expectTextureOnSurface(mirrored, 128, 256, "mirrored, rotation set by value");
+    expectShiftScaleRotation(mirrored, 0.125, -0.5, 30);
+}
+
+TEST_F(TextureManipulationTest, RotateFaceUpdatesShiftScaleRotation)
+{
+    auto& face = createScaledTestFace(0.125, 0.5, 0);
+
+    face.rotateTexdef(-30);
+
+    expectShiftScaleRotation(face, 0.125, 0.5, 30);
+}
+
+TEST_F(TextureManipulationTest, ChangingShaderDoesNotSkewRotatedFace)
+{
+    auto& face = createScaledTestFace(0.125, 0.5, 30);
+
+    auto image = GlobalMaterialManager().getMaterial("textures/numbers/0")->getEditorImage();
+
+    face.setShader("textures/numbers/0");
+
+    expectTextureOnSurface(face, image->getWidth() * 0.125, image->getHeight() * 0.5, "after changing the shader");
+    expectShiftScaleRotation(face, 0.125, 0.5, 30);
 }
 
 }

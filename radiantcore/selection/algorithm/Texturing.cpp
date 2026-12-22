@@ -111,20 +111,35 @@ TextureRotator::TextureRotator(const Vector2& pivot, double angle, double textur
     _transform.premultiplyBy(Matrix3::getTranslation(pivot));
 }
 
+TextureRotator::TextureRotator(const Vector2& pivot, double angle, const Matrix3& projection)
+{
+    auto surfaceToTexture = projection;
+    surfaceToTexture.zx() = 0;
+    surfaceToTexture.zy() = 0;
+
+    auto determinant = projection.xx() * projection.yy() - projection.yx() * projection.xy();
+
+    _transform = Matrix3::getTranslation(-pivot);
+    _transform.premultiplyBy(surfaceToTexture.getFullInverse());
+    _transform.premultiplyBy(Matrix3::getRotation(determinant < 0 ? -angle : angle));
+    _transform.premultiplyBy(surfaceToTexture);
+    _transform.premultiplyBy(Matrix3::getTranslation(pivot));
+}
+
 void TextureRotator::RotatePatch(IPatch& patch, double angle)
 {
-    RotateNode(std::make_shared<textool::PatchNode>(patch), angle, patch.getTextureAspectRatio());
+    auto node = std::make_shared<textool::PatchNode>(patch);
+    const auto& bounds = node->localAABB();
+    TextureRotator rotator({ bounds.origin.x(), bounds.origin.y() }, angle, patch.getTextureAspectRatio());
+
+    rotator.processNode(node);
 }
 
 void TextureRotator::RotateFace(IFace& face, double angle)
 {
-    RotateNode(std::make_shared<textool::FaceNode>(face), angle, face.getTextureAspectRatio());
-}
-
-void TextureRotator::RotateNode(const textool::INode::Ptr& node, double angle, double textureAspectRatio)
-{
+    auto node = std::make_shared<textool::FaceNode>(face);
     const auto& bounds = node->localAABB();
-    TextureRotator rotator({ bounds.origin.x(), bounds.origin.y() }, angle, textureAspectRatio);
+    TextureRotator rotator({ bounds.origin.x(), bounds.origin.y() }, angle, face.getProjectionMatrix());
 
     rotator.processNode(node);
 }
