@@ -134,6 +134,11 @@ void ResourceTreeViewToolbar::FocusFilterEntry()
     _filterEntry->SelectAll();
 }
 
+bool ResourceTreeViewToolbar::FilterEntryHasFocus() const
+{
+    return _filterEntry->HasFocus();
+}
+
 std::string ResourceTreeViewToolbar::GetFilterText() const
 {
     return _filterEntry->GetValue().ToStdString();

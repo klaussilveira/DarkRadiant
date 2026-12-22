@@ -40,6 +40,7 @@ namespace
 MediaBrowser::MediaBrowser(wxWindow* parent) :
     DockablePanel(parent),
 	_treeView(nullptr),
+	_toolbar(nullptr),
 	_preview(nullptr),
 	_thumbnailBrowser(nullptr),
 	_viewToggleBtn(nullptr),
@@ -155,7 +156,7 @@ void MediaBrowser::onIdle()
     {
         _showThumbnailBrowserOnIdle = false;
 
-        if (_treeView->IsDirectorySelected())
+        if (_treeView->IsDirectorySelected() && !_toolbar->FilterEntryHasFocus())
         {
             // When a directory is selected, open the popup
             auto popup = findOrCreateBrowserPopup();
@@ -222,18 +223,18 @@ void MediaBrowser::construct()
 	SetSizer(new wxBoxSizer(wxVERTICAL));
 
 	_treeView = new MediaBrowserTreeView(this);
-    auto* toolbar = new wxutil::ResourceTreeViewToolbar(this, _treeView);
+    _toolbar = new wxutil::ResourceTreeViewToolbar(this, _treeView);
 
-	createViewToggleButton(toolbar);
-	createUniformScaleCheckbox(toolbar);
+	createViewToggleButton(_toolbar);
+	createUniformScaleCheckbox(_toolbar);
 
-	GetSizer()->Add(toolbar, 0, wxALIGN_LEFT | wxEXPAND | wxALL, 6);
+	GetSizer()->Add(_toolbar, 0, wxALIGN_LEFT | wxEXPAND | wxALL, 6);
 	GetSizer()->Add(_treeView, 1, wxEXPAND);
 
 	// Connect up the selection changed callback
 	_treeView->Bind(wxEVT_DATAVIEW_SELECTION_CHANGED, &MediaBrowser::_onTreeViewSelectionChanged, this);
 
-	_filterTextChangedConn = toolbar->signal_filterTextChanged().connect(
+	_filterTextChangedConn = _toolbar->signal_filterTextChanged().connect(
 		sigc::mem_fun(this, &MediaBrowser::onFilterTextChanged));
 
 	// Add the info pane

@@ -53,6 +53,8 @@ public:
 
     void FocusFilterEntry();
 
+    bool FilterEntryHasFocus() const;
+
     // Returns the current filter text
     std::string GetFilterText() const;
 

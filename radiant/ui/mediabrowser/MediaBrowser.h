@@ -43,6 +43,7 @@ class MediaBrowser :
 {
 private:
 	MediaBrowserTreeView* _treeView;
+	wxutil::ResourceTreeViewToolbar* _toolbar;
 
 	// Texture preview combo (GL widget and info table)
 	TexturePreviewCombo* _preview;
