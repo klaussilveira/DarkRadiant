@@ -444,6 +444,9 @@ void ModelSelector::setupTreeView(wxWindow* parent)
         if (auto modelName = _treeView->GetSelectedModelPath(); !modelName.empty()) {
             onOK(ev);
         }
+        else {
+            ev.Skip();
+        }
     });
 }
 

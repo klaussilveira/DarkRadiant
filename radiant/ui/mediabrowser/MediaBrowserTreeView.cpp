@@ -127,6 +127,10 @@ void MediaBrowserTreeView::_onTreeViewItemActivated(wxDataViewEvent& ev)
         // Pass shader name to the selection system
         GlobalCommandSystem().executeCommand("SetShaderOnSelection", selection);
     }
+    else
+    {
+        ev.Skip();
+    }
 }
 
 }
