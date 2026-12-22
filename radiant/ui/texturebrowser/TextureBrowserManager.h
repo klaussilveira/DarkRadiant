@@ -21,6 +21,7 @@ constexpr const char* const RKEY_TEXTURE_MOUSE_WHEEL_INCR = "user/ui/textures/br
 constexpr const char* const RKEY_TEXTURE_SHOW_FILTER = "user/ui/textures/browser/showFilter";
 constexpr const char* const RKEY_TEXTURE_CONTEXTMENU_EPSILON = "user/ui/textures/browser/contextMenuMouseEpsilon";
 constexpr const char* const RKEY_TEXTURE_MAX_NAME_LENGTH = "user/ui/textures/browser/maxShadernameLength";
+constexpr const char* const RKEY_MEDIABROWSER_SHOW_FOLDER_PREVIEW = "user/ui/mediaBrowser/showFolderPreview";
 
 class TextureBrowserManager :
     public RegisterableModule

@@ -100,6 +100,7 @@ void TextureBrowserManager::registerPreferencePage()
 
     page.appendCheckBox(_("Show Texture Filter"), RKEY_TEXTURE_SHOW_FILTER);
     page.appendCheckBox(_("Show \"Other Materials\""), RKEY_TEXTURES_SHOW_OTHER_MATERIALS);
+    page.appendCheckBox(_("Show Preview Popup when selecting Folders in the Media Tab"), RKEY_MEDIABROWSER_SHOW_FOLDER_PREVIEW);
 }
 
 std::string TextureBrowserManager::getName() const

@@ -78,6 +78,9 @@
       <scaleYStep value="1.1" />
       <scaleZStep value="1.1" />
     </transformPanel>
+    <mediaBrowser>
+      <showFolderPreview value="1" />
+    </mediaBrowser>
     <textures>
       <materialChooser>
         <window xPosition="200" yPosition="100" width="550" height="500" />

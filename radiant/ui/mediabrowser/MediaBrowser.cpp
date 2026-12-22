@@ -323,8 +323,11 @@ void MediaBrowser::_onTreeViewSelectionChanged(wxDataViewEvent& ev)
     {
         _preview->ClearPreview();
 
-        _showThumbnailBrowserOnIdle = true;
-        requestIdleCallback();
+        if (registry::getValue<bool>(RKEY_MEDIABROWSER_SHOW_FOLDER_PREVIEW))
+        {
+            _showThumbnailBrowserOnIdle = true;
+            requestIdleCallback();
+        }
     }
 
     sendSelectionToShaderClipboard();
