@@ -163,6 +163,7 @@
 		3A0123891E503D4C00A62BC1 /* icon_float.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AD1E503D3100A62BC1 /* icon_float.png */; };
 		3A01238A1E503D4C00A62BC1 /* icon_int.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AE1E503D3100A62BC1 /* icon_int.png */; };
 		3A01238B1E503D4C00A62BC1 /* icon_model.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AF1E503D3100A62BC1 /* icon_model.png */; };
+		3A01238B1E503D4C00A62BF7 /* icon_animation.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AF1E503D3100A62BF7 /* icon_animation.png */; };
 		3A01238C1E503D4C00A62BC1 /* icon_script.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122B01E503D3100A62BC1 /* icon_script.png */; };
 		3A01238D1E503D4C00A62BC1 /* icon_skin.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122B11E503D3100A62BC1 /* icon_skin.png */; };
 		3A01238E1E503D4C00A62BC1 /* icon_sound.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122B21E503D3100A62BC1 /* icon_sound.png */; };
@@ -1422,6 +1423,7 @@
 		3AF474D01E634D2B006B26C2 /* icon_float.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AD1E503D3100A62BC1 /* icon_float.png */; };
 		3AF474D11E634D2B006B26C2 /* icon_int.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AE1E503D3100A62BC1 /* icon_int.png */; };
 		3AF474D21E634D2B006B26C2 /* icon_model.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AF1E503D3100A62BC1 /* icon_model.png */; };
+		3AF474D21E634D2B006B26F7 /* icon_animation.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122AF1E503D3100A62BF7 /* icon_animation.png */; };
 		3AF474D31E634D2B006B26C2 /* icon_script.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122B01E503D3100A62BC1 /* icon_script.png */; };
 		3AF474D41E634D2B006B26C2 /* icon_skin.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122B11E503D3100A62BC1 /* icon_skin.png */; };
 		3AF474D51E634D2B006B26C2 /* icon_sound.png in CopyFiles */ = {isa = PBXBuildFile; fileRef = 3A0122B21E503D3100A62BC1 /* icon_sound.png */; };
@@ -1610,6 +1612,8 @@
 		3AF7460C1E4F861B003465B5 /* ShortcutChooser.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744A71E4F861B003465B5 /* ShortcutChooser.cpp */; };
 		3AF746151E4F861B003465B5 /* AddPropertyDialog.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744BB1E4F861B003465B5 /* AddPropertyDialog.cpp */; };
 		3AF746161E4F861B003465B5 /* AnglePropertyEditor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744BD1E4F861B003465B5 /* AnglePropertyEditor.cpp */; };
+		3AF746161E4F861B003465C0 /* AnimationPropertyEditor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744BD1E4F861B003465C0 /* AnimationPropertyEditor.cpp */; };
+		3AF746161E4F861B003465C1 /* EfxPresetPropertyEditor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744BD1E4F861B003465C1 /* EfxPresetPropertyEditor.cpp */; };
 		3AF746171E4F861B003465B5 /* BooleanPropertyEditor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744BF1E4F861B003465B5 /* BooleanPropertyEditor.cpp */; };
 		3AF746181E4F861B003465B5 /* ClassnamePropertyEditor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744C11E4F861B003465B5 /* ClassnamePropertyEditor.cpp */; };
 		3AF746191E4F861B003465B5 /* ColourPropertyEditor.cpp in Sources */ = {isa = PBXBuildFile; fileRef = 3AF744C31E4F861B003465B5 /* ColourPropertyEditor.cpp */; };
@@ -2451,6 +2455,7 @@
 				3AF474D01E634D2B006B26C2 /* icon_float.png in CopyFiles */,
 				3AF474D11E634D2B006B26C2 /* icon_int.png in CopyFiles */,
 				3AF474D21E634D2B006B26C2 /* icon_model.png in CopyFiles */,
+				3AF474D21E634D2B006B26F7 /* icon_animation.png in CopyFiles */,
 				3AF474D31E634D2B006B26C2 /* icon_script.png in CopyFiles */,
 				3AF474D41E634D2B006B26C2 /* icon_skin.png in CopyFiles */,
 				3AF474D51E634D2B006B26C2 /* icon_sound.png in CopyFiles */,
@@ -2906,6 +2911,7 @@
 				3A0123891E503D4C00A62BC1 /* icon_float.png in CopyFiles */,
 				3A01238A1E503D4C00A62BC1 /* icon_int.png in CopyFiles */,
 				3A01238B1E503D4C00A62BC1 /* icon_model.png in CopyFiles */,
+				3A01238B1E503D4C00A62BF7 /* icon_animation.png in CopyFiles */,
 				3A01238C1E503D4C00A62BC1 /* icon_script.png in CopyFiles */,
 				3A01238D1E503D4C00A62BC1 /* icon_skin.png in CopyFiles */,
 				3A01238E1E503D4C00A62BC1 /* icon_sound.png in CopyFiles */,
@@ -3287,6 +3293,7 @@
 		3A0122AD1E503D3100A62BC1 /* icon_float.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon_float.png; path = ../../install/bitmaps/icon_float.png; sourceTree = SOURCE_ROOT; };
 		3A0122AE1E503D3100A62BC1 /* icon_int.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon_int.png; path = ../../install/bitmaps/icon_int.png; sourceTree = SOURCE_ROOT; };
 		3A0122AF1E503D3100A62BC1 /* icon_model.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon_model.png; path = ../../install/bitmaps/icon_model.png; sourceTree = SOURCE_ROOT; };
+		3A0122AF1E503D3100A62BF7 /* icon_animation.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon_animation.png; path = ../../install/bitmaps/icon_animation.png; sourceTree = SOURCE_ROOT; };
 		3A0122B01E503D3100A62BC1 /* icon_script.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon_script.png; path = ../../install/bitmaps/icon_script.png; sourceTree = SOURCE_ROOT; };
 		3A0122B11E503D3100A62BC1 /* icon_skin.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon_skin.png; path = ../../install/bitmaps/icon_skin.png; sourceTree = SOURCE_ROOT; };
 		3A0122B21E503D3100A62BC1 /* icon_sound.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; name = icon_sound.png; path = ../../install/bitmaps/icon_sound.png; sourceTree = SOURCE_ROOT; };
@@ -4986,6 +4993,10 @@
 		3AF744BC1E4F861B003465B5 /* AddPropertyDialog.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AddPropertyDialog.h; path = ../../radiant/ui/einspector/AddPropertyDialog.h; sourceTree = SOURCE_ROOT; };
 		3AF744BD1E4F861B003465B5 /* AnglePropertyEditor.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = AnglePropertyEditor.cpp; path = ../../radiant/ui/einspector/AnglePropertyEditor.cpp; sourceTree = SOURCE_ROOT; };
 		3AF744BE1E4F861B003465B5 /* AnglePropertyEditor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AnglePropertyEditor.h; path = ../../radiant/ui/einspector/AnglePropertyEditor.h; sourceTree = SOURCE_ROOT; };
+		3AF744BD1E4F861B003465C0 /* AnimationPropertyEditor.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = AnimationPropertyEditor.cpp; path = ../../radiant/ui/einspector/AnimationPropertyEditor.cpp; sourceTree = SOURCE_ROOT; };
+		3AF744BE1E4F861B003465C0 /* AnimationPropertyEditor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = AnimationPropertyEditor.h; path = ../../radiant/ui/einspector/AnimationPropertyEditor.h; sourceTree = SOURCE_ROOT; };
+		3AF744BD1E4F861B003465C1 /* EfxPresetPropertyEditor.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = EfxPresetPropertyEditor.cpp; path = ../../radiant/ui/einspector/EfxPresetPropertyEditor.cpp; sourceTree = SOURCE_ROOT; };
+		3AF744BE1E4F861B003465C1 /* EfxPresetPropertyEditor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = EfxPresetPropertyEditor.h; path = ../../radiant/ui/einspector/EfxPresetPropertyEditor.h; sourceTree = SOURCE_ROOT; };
 		3AF744BF1E4F861B003465B5 /* BooleanPropertyEditor.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = BooleanPropertyEditor.cpp; path = ../../radiant/ui/einspector/BooleanPropertyEditor.cpp; sourceTree = SOURCE_ROOT; };
 		3AF744C01E4F861B003465B5 /* BooleanPropertyEditor.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = BooleanPropertyEditor.h; path = ../../radiant/ui/einspector/BooleanPropertyEditor.h; sourceTree = SOURCE_ROOT; };
 		3AF744C11E4F861B003465B5 /* ClassnamePropertyEditor.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ClassnamePropertyEditor.cpp; path = ../../radiant/ui/einspector/ClassnamePropertyEditor.cpp; sourceTree = SOURCE_ROOT; };
@@ -5789,6 +5800,7 @@
 				3A0122AD1E503D3100A62BC1 /* icon_float.png */,
 				3A0122AE1E503D3100A62BC1 /* icon_int.png */,
 				3A0122AF1E503D3100A62BC1 /* icon_model.png */,
+				3A0122AF1E503D3100A62BF7 /* icon_animation.png */,
 				3A0122B01E503D3100A62BC1 /* icon_script.png */,
 				3A0122B11E503D3100A62BC1 /* icon_skin.png */,
 				3A0122B21E503D3100A62BC1 /* icon_sound.png */,
@@ -8369,6 +8381,10 @@
 				3AF744BC1E4F861B003465B5 /* AddPropertyDialog.h */,
 				3AF744BD1E4F861B003465B5 /* AnglePropertyEditor.cpp */,
 				3AF744BE1E4F861B003465B5 /* AnglePropertyEditor.h */,
+				3AF744BD1E4F861B003465C0 /* AnimationPropertyEditor.cpp */,
+				3AF744BE1E4F861B003465C0 /* AnimationPropertyEditor.h */,
+				3AF744BD1E4F861B003465C1 /* EfxPresetPropertyEditor.cpp */,
+				3AF744BE1E4F861B003465C1 /* EfxPresetPropertyEditor.h */,
 				3AF744BF1E4F861B003465B5 /* BooleanPropertyEditor.cpp */,
 				3AF744C01E4F861B003465B5 /* BooleanPropertyEditor.h */,
 				3AF744C11E4F861B003465B5 /* ClassnamePropertyEditor.cpp */,
@@ -10742,6 +10758,8 @@
 				3AE5C2CD26392EA300643850 /* MaterialPopulator.cpp in Sources */,
 				3A3832B9290B91B70049C4A1 /* ViewMenu.cpp in Sources */,
 				3AF746161E4F861B003465B5 /* AnglePropertyEditor.cpp in Sources */,
+				3AF746161E4F861B003465C0 /* AnimationPropertyEditor.cpp in Sources */,
+				3AF746161E4F861B003465C1 /* EfxPresetPropertyEditor.cpp in Sources */,
 				3A3832D0290B98060049C4A1 /* LayerControlPanel.cpp in Sources */,
 				3AE5C2AC26392DB300643850 /* TexturePreviewCombo.cpp in Sources */,
 				3AE5C2C126392E4300643850 /* ColourSchemeEditor.cpp in Sources */,

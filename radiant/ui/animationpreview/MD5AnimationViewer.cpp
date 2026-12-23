@@ -68,6 +68,11 @@ MD5AnimationViewer::MD5AnimationViewer(wxWindow* parent, RunMode runMode) :
 	{
 		GetSizer()->Add(CreateStdDialogButtonSizer(wxOK | wxCANCEL), 0, wxALIGN_RIGHT | wxBOTTOM | wxRIGHT, 12);
 		SetAffirmativeId(wxID_OK);
+
+		Bind(wxEVT_UPDATE_UI, [this](wxUpdateUIEvent& ev)
+		{
+			ev.Enable(!getSelectedAnim().empty());
+		}, wxID_OK);
 	}
 	else
 	{
@@ -87,7 +92,7 @@ MD5AnimationViewer::MD5AnimationViewer(wxWindow* parent, RunMode runMode) :
 	{
 		ev.Skip();
 
-		if (!_animToSelect.empty())
+		if (!_animToSelect.empty() && getSelectedModelDef())
 		{
 			setSelectedAnim(_animToSelect);
 		}
@@ -150,24 +155,35 @@ wxWindow* MD5AnimationViewer::createModelTreeView(wxWindow* parent)
 
 wxWindow* MD5AnimationViewer::createAnimTreeView(wxWindow* parent)
 {
-	_animTreeView = wxutil::TreeView::CreateWithModel(parent, _animList.get(), wxDV_SINGLE | wxDV_NO_HEADER);
+	auto panel = new wxPanel(parent);
+	panel->SetSizer(new wxBoxSizer(wxVERTICAL));
+
+	_animTreeView = new wxutil::ResourceTreeView(panel, _animColumns, wxDV_SINGLE | wxDV_NO_HEADER);
+	_animTreeView->SetTreeModel(_animList);
+	_animTreeView->SetDeclPathColumn(_animColumns.filename);
 	_animTreeView->EnableAutoColumnWidthFix(false);
 
 	_animTreeView->SetMinClientSize(wxSize(300, -1));
 
 	// Single text column
-	_animTreeView->AppendTextColumn(_("Animation"), _animColumns.name.getColumnIndex(),
+	_animTreeView->AppendTextColumn(_("Animation"), _animColumns.fullName.getColumnIndex(),
 		wxDATAVIEW_CELL_INERT, wxCOL_WIDTH_AUTOSIZE);
 	_animTreeView->AppendTextColumn(_("File"), _animColumns.filename.getColumnIndex(),
 		wxDATAVIEW_CELL_INERT, wxCOL_WIDTH_AUTOSIZE);
 
 	// Apply full-text search to the column
-	_animTreeView->AddSearchColumn(_animColumns.name);
+	_animTreeView->AddSearchColumn(_animColumns.fullName);
 
 	// Connect up the selection changed callback
 	_animTreeView->Bind(wxEVT_DATAVIEW_SELECTION_CHANGED, &MD5AnimationViewer::_onAnimSelChanged, this);
 
-	return _animTreeView;
+	auto toolbar = new wxutil::ResourceTreeViewToolbar(panel, _animTreeView);
+	toolbar->EnableFavouriteManagement(false);
+
+	panel->GetSizer()->Add(toolbar, 0, wxEXPAND | wxALIGN_LEFT | wxBOTTOM | wxLEFT | wxRIGHT, 6);
+	panel->GetSizer()->Add(_animTreeView, 1, wxEXPAND);
+
+	return panel;
 }
 
 void MD5AnimationViewer::_onModelSelChanged(wxDataViewEvent& ev)
@@ -206,24 +222,17 @@ void MD5AnimationViewer::setSelectedModel(const std::string& model)
 
 std::string MD5AnimationViewer::getSelectedAnim()
 {
-	auto item = _animTreeView->GetSelection();
-
-	if (!item.IsOk())
-	{
-		return std::string();
-	}
-
-	wxutil::TreeModel::Row row(item, *_animList);
-	return static_cast<std::string>(row[_animColumns.name]);
+	return _animTreeView->GetSelectedFullname();
 }
 
 void MD5AnimationViewer::setSelectedAnim(const std::string& anim)
 {
 	if (IsShownOnScreen())
 	{
-		auto item = _animList->FindString(anim, _animColumns.name);
+		auto item = _animList->FindString(anim, _animColumns.fullName);
+		auto filter = static_cast<wxutil::TreeModelFilter*>(_animTreeView->GetModel());
 
-		if (item.IsOk())
+		if (item.IsOk() && filter->ItemIsVisible(item))
 		{
 			_animTreeView->Select(item);
 			_animTreeView->EnsureVisible(item);
@@ -287,7 +296,8 @@ void MD5AnimationViewer::populateModelList()
 
 void MD5AnimationViewer::populateAnimationList()
 {
-	_animList->Clear();
+	_animTreeView->Clear();
+	_animTreeView->SetTreeModel(_animList);
 
 	auto modelDef = getSelectedModelDef();
 
@@ -297,7 +307,10 @@ void MD5AnimationViewer::populateAnimationList()
 	{
 		wxutil::TreeModel::Row row = _animList->AddItem();
 
-		row[_animColumns.name] = key;
+		row[_animColumns.leafName] = key;
+		row[_animColumns.fullName] = key;
+		row[_animColumns.isFolder] = false;
+		row[_animColumns.isFavourite] = false;
 		row[_animColumns.filename] = filename;
 
 		row.SendItemAdded();

@@ -55,6 +55,7 @@ add_executable(darkradiant
                ui/einspector/AddPropertyDialog.cpp
                ui/einspector/Algorithm.cpp
                ui/einspector/AnglePropertyEditor.cpp
+               ui/einspector/AnimationPropertyEditor.cpp
                ui/einspector/BooleanPropertyEditor.cpp
                ui/einspector/ClassnamePropertyEditor.cpp
                ui/einspector/ColourPropertyEditor.cpp

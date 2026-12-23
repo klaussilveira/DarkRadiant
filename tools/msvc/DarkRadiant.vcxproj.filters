@@ -262,6 +262,9 @@
     <ClCompile Include="..\..\radiant\ui\einspector\AnglePropertyEditor.cpp">
       <Filter>src\ui\einspector</Filter>
     </ClCompile>
+    <ClCompile Include="..\..\radiant\ui\einspector\AnimationPropertyEditor.cpp">
+      <Filter>src\ui\einspector</Filter>
+    </ClCompile>
     <ClCompile Include="..\..\radiant\ui\einspector\BooleanPropertyEditor.cpp">
       <Filter>src\ui\einspector</Filter>
     </ClCompile>
@@ -829,6 +832,9 @@
       <Filter>src\ui\einspector</Filter>
     </ClInclude>
     <ClInclude Include="..\..\radiant\ui\einspector\AnglePropertyEditor.h">
+      <Filter>src\ui\einspector</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\radiant\ui\einspector\AnimationPropertyEditor.h">
       <Filter>src\ui\einspector</Filter>
     </ClInclude>
     <ClInclude Include="..\..\radiant\ui\einspector\BooleanPropertyEditor.h">

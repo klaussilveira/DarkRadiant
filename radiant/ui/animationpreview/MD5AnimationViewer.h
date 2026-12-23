@@ -8,7 +8,7 @@
 #include "wxutil/dataview/VFSTreePopulator.h"
 #include "wxutil/dialog/DialogBase.h"
 #include "wxutil/dataview/TreeModel.h"
-#include "wxutil/dataview/TreeView.h"
+#include "wxutil/dataview/ResourceTreeView.h"
 
 namespace ui
 {
@@ -18,13 +18,11 @@ class MD5AnimationViewer :
 {
 public:
 	struct AnimListColumns :
-		public wxutil::TreeModel::ColumnRecord
+		public wxutil::ResourceTreeView::Columns
 	{
-		wxutil::TreeModel::Column name;
 		wxutil::TreeModel::Column filename;
 
 		AnimListColumns() :
-			name(add(wxutil::TreeModel::Column::String)),
 			filename(add(wxutil::TreeModel::Column::String))
 		{}
 	};
@@ -45,7 +43,7 @@ private:
 
 	// Liststore for the anim list, and its selection object
 	wxutil::TreeModel::Ptr _animList;
-	wxutil::TreeView* _animTreeView;
+	wxutil::ResourceTreeView* _animTreeView;
 
 	// Animation preview widget
 	AnimationPreviewPtr _preview;

@@ -305,6 +305,7 @@
     <ClCompile Include="..\..\radiant\ui\common\TexturePreviewCombo.cpp" />
     <ClCompile Include="..\..\radiant\ui\einspector\AddPropertyDialog.cpp" />
     <ClCompile Include="..\..\radiant\ui\einspector\AnglePropertyEditor.cpp" />
+    <ClCompile Include="..\..\radiant\ui\einspector\AnimationPropertyEditor.cpp" />
     <ClCompile Include="..\..\radiant\ui\einspector\BooleanPropertyEditor.cpp" />
     <ClCompile Include="..\..\radiant\ui\einspector\ClassnamePropertyEditor.cpp" />
     <ClCompile Include="..\..\radiant\ui\einspector\ColourPropertyEditor.cpp" />
@@ -543,6 +544,7 @@
     <ClInclude Include="..\..\radiant\ui\common\TexturePreviewCombo.h" />
     <ClInclude Include="..\..\radiant\ui\einspector\AddPropertyDialog.h" />
     <ClInclude Include="..\..\radiant\ui\einspector\AnglePropertyEditor.h" />
+    <ClInclude Include="..\..\radiant\ui\einspector\AnimationPropertyEditor.h" />
     <ClInclude Include="..\..\radiant\ui\einspector\BooleanPropertyEditor.h" />
     <ClInclude Include="..\..\radiant\ui\einspector\ClassnamePropertyEditor.h" />
     <ClInclude Include="..\..\radiant\ui\einspector\ColourPropertyEditor.h" />

@@ -12,6 +12,7 @@
 #include "ModelPropertyEditor.h"
 #include "ClassnamePropertyEditor.h"
 #include "AnglePropertyEditor.h"
+#include "AnimationPropertyEditor.h"
 #include "FxPropertyEditor.h"
 #include "GuiPropertyEditor.h"
 #include "InheritPropertyEditor.h"
@@ -52,6 +53,7 @@ void PropertyEditorFactory::registerBuiltinTypes()
     _peMap["classname"] = ClassnamePropertyEditor::CreateNew;
     _peMap["inherit"] = InheritPropertyEditor::CreateNew;
     _peMap["angle"] = AnglePropertyEditor::CreateNew;
+    _peMap["animation"] = AnimationPropertyEditor::CreateNew;
     _peMap["fx"] = FxPropertyEditor::CreateNew;
     _peMap["gui"] = GuiPropertyEditor::CreateNew;
     _peMap["efxpreset"] = EfxPresetPropertyEditor::CreateNew;
