@@ -12,7 +12,7 @@
 #include <wx/artprov.h>
 #include <wx/sizer.h>
 
-#include "ui/common/EntityChooser.h"
+#include "wxutil/EntityChooser.h"
 
 namespace ui
 {
@@ -29,7 +29,7 @@ void EntityPropertyEditor::onBrowseButtonClick()
 {
 	// Use a new dialog window to get a selection from the user
     auto previousValue = _entities.getSharedKeyValue(_key->getFullKey(), false);
-	std::string selection = EntityChooser::ChooseEntity(previousValue, wxGetTopLevelParent(getWidget()));
+	std::string selection = wxutil::EntityChooser::ChooseEntity(previousValue, wxGetTopLevelParent(getWidget()));
 
 	// Only apply non-empty selections if the value has actually changed
 	if (!selection.empty() && selection != previousValue)

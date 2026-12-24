@@ -5,7 +5,7 @@
 
 #include "wxutil/dataview/TreeView.h"
 
-namespace ui
+namespace wxutil
 {
 
 class EntityChooser :
@@ -47,4 +47,4 @@ protected:
 	void populateEntityList();
 };
 
-} // namespace ui
+} // namespace wxutil

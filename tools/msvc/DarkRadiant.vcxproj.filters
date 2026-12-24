@@ -244,9 +244,6 @@
     <ClCompile Include="..\..\radiant\ui\commandlist\ShortcutChooser.cpp">
       <Filter>src\ui\commandlist</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\radiant\ui\common\EntityChooser.cpp">
-      <Filter>src\ui\common</Filter>
-    </ClCompile>
     <ClCompile Include="..\..\radiant\ui\common\GuiChooser.cpp">
       <Filter>src\ui\common</Filter>
     </ClCompile>
@@ -815,9 +812,6 @@
     </ClInclude>
     <ClInclude Include="..\..\radiant\ui\commandlist\ShortcutChooser.h">
       <Filter>src\ui\commandlist</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\radiant\ui\common\EntityChooser.h">
-      <Filter>src\ui\common</Filter>
     </ClInclude>
     <ClInclude Include="..\..\radiant\ui\common\GuiChooser.h">
       <Filter>src\ui\common</Filter>

@@ -17,6 +17,7 @@ add_library(wxutil
             fsview/FileSystemView.cpp
             fsview/Populator.cpp
             DirChooser.cpp
+            EntityChooser.cpp
             EntityClassChooser.cpp
             FileChooser.cpp
             FreezePointer.cpp

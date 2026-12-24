@@ -2,7 +2,10 @@
 
 #include "SpecifierPanel.h"
 #include "SpecifierPanelFactory.h"
-#include <wx/combobox.h>
+#include <wx/event.h>
+
+class wxPanel;
+class wxTextCtrl;
 
 namespace objectives
 {
@@ -19,7 +22,8 @@ class EntityNameSpecifierPanel :
     public SpecifierPanel
 {
 protected:
-    wxComboBox* _editCombo;
+    wxPanel* _panel;
+    wxTextCtrl* _entry;
 
     // The change callback, invoked when the text changes
     std::function<void()> _valueChanged;
@@ -47,7 +51,8 @@ public:
     std::string getValue() const override;
 
 private:
-    void onComboBoxChanged(wxCommandEvent& ev);
+    void onEntryChanged(wxCommandEvent& ev);
+    void onBrowseButtonClick(wxCommandEvent& ev);
 
 	// Map registration
 	static struct RegHelper

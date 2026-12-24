@@ -9,7 +9,7 @@
 #include <wx/panel.h>
 #include <wx/sizer.h>
 
-namespace ui
+namespace wxutil
 {
 
 EntityChooser::EntityChooser(wxWindow* parent) :

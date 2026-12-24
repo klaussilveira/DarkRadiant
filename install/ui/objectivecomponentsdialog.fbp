@@ -45,7 +45,7 @@
             <property name="minimum_size"></property>
             <property name="name">ObjCompMainPanel</property>
             <property name="pos"></property>
-            <property name="size">670,600</property>
+            <property name="size"></property>
             <property name="subclass"></property>
             <property name="tooltip"></property>
             <property name="two_step_creation">0</property>

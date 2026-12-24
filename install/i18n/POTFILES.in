@@ -34,7 +34,7 @@ radiant/ui/overlay/OverlayDialog.cpp
 radiant/ui/mru/MRU.cpp
 radiant/ui/ortho/OrthoContextMenu.cpp
 radiant/ui/common/ShaderChooser.cpp
-radiant/ui/common/EntityChooser.cpp
+libs/wxutil/EntityChooser.cpp
 radiant/ui/common/SoundShaderPreview.cpp
 radiant/ui/common/TexturePreviewCombo.cpp
 radiant/ui/common/SoundChooser.cpp

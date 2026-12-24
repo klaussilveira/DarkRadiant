@@ -4983,8 +4983,8 @@
 		3AF744A61E4F861B003465B5 /* CommandListPopulator.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = CommandListPopulator.h; path = ../../radiant/ui/commandlist/CommandListPopulator.h; sourceTree = SOURCE_ROOT; };
 		3AF744A71E4F861B003465B5 /* ShortcutChooser.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = ShortcutChooser.cpp; path = ../../radiant/ui/commandlist/ShortcutChooser.cpp; sourceTree = SOURCE_ROOT; };
 		3AF744A81E4F861B003465B5 /* ShortcutChooser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = ShortcutChooser.h; path = ../../radiant/ui/commandlist/ShortcutChooser.h; sourceTree = SOURCE_ROOT; };
-		3AF744AC1E4F861B003465B5 /* EntityChooser.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = EntityChooser.cpp; path = ../../radiant/ui/common/EntityChooser.cpp; sourceTree = SOURCE_ROOT; };
-		3AF744AD1E4F861B003465B5 /* EntityChooser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = EntityChooser.h; path = ../../radiant/ui/common/EntityChooser.h; sourceTree = SOURCE_ROOT; };
+		3AF744AC1E4F861B003465B5 /* EntityChooser.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = EntityChooser.cpp; path = ../../libs/wxutil/EntityChooser.cpp; sourceTree = SOURCE_ROOT; };
+		3AF744AD1E4F861B003465B5 /* EntityChooser.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = EntityChooser.h; path = ../../libs/wxutil/EntityChooser.h; sourceTree = SOURCE_ROOT; };
 		3AF744AE1E4F861B003465B5 /* MapPreview.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = MapPreview.cpp; path = ../../radiant/ui/common/MapPreview.cpp; sourceTree = SOURCE_ROOT; };
 		3AF744AF1E4F861B003465B5 /* MapPreview.h */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.c.h; name = MapPreview.h; path = ../../radiant/ui/common/MapPreview.h; sourceTree = SOURCE_ROOT; };
 		3AF744B81E4F861B003465B5 /* TexturePreviewCombo.cpp */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.cpp.cpp; name = TexturePreviewCombo.cpp; path = ../../radiant/ui/common/TexturePreviewCombo.cpp; sourceTree = SOURCE_ROOT; };
@@ -5509,6 +5509,8 @@
 				3A011FD71E50278400A62BC1 /* dialog */,
 				3A011FE01E50278400A62BC1 /* DirChooser.cpp */,
 				3A011FE11E50278400A62BC1 /* DirChooser.h */,
+				3AF744AC1E4F861B003465B5 /* EntityChooser.cpp */,
+				3AF744AD1E4F861B003465B5 /* EntityChooser.h */,
 				3AFF0634253AE829002B1472 /* EntityClassChooser.cpp */,
 				3AFF0635253AE829002B1472 /* EntityClassChooser.h */,
 				3A011FE21E50278400A62BC1 /* EntryAbortedException.h */,
@@ -8358,8 +8360,6 @@
 				3AE5C27B26392D6D00643850 /* SoundChooser.h */,
 				3AE5C27C26392D6D00643850 /* SoundShaderPreview.cpp */,
 				3AE5C27D26392D6D00643850 /* SoundShaderPreview.h */,
-				3AF744AC1E4F861B003465B5 /* EntityChooser.cpp */,
-				3AF744AD1E4F861B003465B5 /* EntityChooser.h */,
 				3AF744AE1E4F861B003465B5 /* MapPreview.cpp */,
 				3AF744AF1E4F861B003465B5 /* MapPreview.h */,
 				3AF744B81E4F861B003465B5 /* TexturePreviewCombo.cpp */,
@@ -10351,6 +10351,7 @@
 				3A0120531E50278400A62BC1 /* PathEntry.cpp in Sources */,
 				3AC88AB425BC102500E6CCCE /* ThreadedResourceTreePopulator.cpp in Sources */,
 				3A01203D1E50278400A62BC1 /* GLWidget.cpp in Sources */,
+				3AE5C2A726392DB300643850 /* EntityChooser.cpp in Sources */,
 				3AFF063A253AE829002B1472 /* EntityClassChooser.cpp in Sources */,
 				3A38325F28DDD9590049C4A1 /* WindowState.cpp in Sources */,
 				3AC88AB225BC102500E6CCCE /* ResourceTreeViewToolbar.cpp in Sources */,
@@ -10648,7 +10649,6 @@
 				3AF7464F1E4F861C003465B5 /* PrefabSelector.cpp in Sources */,
 				3AF7461F1E4F861B003465B5 /* PropertyEditor.cpp in Sources */,
 				3AE6F1BB1F496D33008A1B2D /* ExportAsModelDialog.cpp in Sources */,
-				3AE5C2A726392DB300643850 /* EntityChooser.cpp in Sources */,
 				3A3832BE290B91E00049C4A1 /* MediaBrowserModule.cpp in Sources */,
 				3AF7465A1E4F861C003465B5 /* GlobalXYWnd.cpp in Sources */,
 				3A3832A5290B90F80049C4A1 /* AasFileControl.cpp in Sources */,
